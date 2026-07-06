@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees | PT INTI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body{
+            margin:0;
+            background:#F4F8FC;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:linear-gradient(180deg, #5B93F0 0%, #2E4F94 40%, #182F5E 100%, #2E4F94 85%, #5B93F0 0%);
+            position:fixed;
+            left:0;
+            top:0;
+            color:white;
+            padding:25px 15px;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .sidebar-logo{
+            text-align:center;
+        }
+
+        .sidebar-logo img{
+            width:95px;
+            display:block;
+            margin:auto;
+            filter:drop-shadow(0 3px 8px rgba(0,0,0,.35));
+        }
+
+        .sidebar h5{
+            text-align:center;
+            margin-top:8px;
+            margin-bottom:20px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+
+        .profile-section{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .profile-link{
+            text-decoration:none;
+            display:block;
+            transition:0.2s;
+        }
+
+        .profile-link:hover{
+            opacity:.85;
+        }
+
+        .profile-img{
+            width:100px;
+            height:100px;
+            margin:auto;
+            border-radius:50%;
+            background:rgba(255,255,255,.18);
+            border:4px solid rgba(255,255,255,.35);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            box-shadow:0 8px 25px rgba(0,0,0,.2);
+            overflow:hidden;
+        }
+
+        .profile-img img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .profile-img i{
+            font-size:50px;
+            color:white;
+        }
+
+        .profile-name{
+            color:white;
+            font-weight:700;
+            margin-top:12px;
+            margin-bottom:0;
+        }
+
+        .profile-section::after{
+            content:none;
+        }
+
+        .sidebar-divider{
+            border:none;
+            border-top:1px solid rgba(255,255,255,.25);
+            margin:0 0 15px;
+        }
+
+        .sidebar a{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            color:rgba(255,255,255,.65);
+            text-decoration:none;
+            padding:12px 16px;
+            border-radius:10px;
+            margin:4px 0;
+            font-size:14px;
+            transition:0.2s;
+        }
+
+        .sidebar a i{
+            font-size:17px;
+        }
+
+        .sidebar a:hover{
+            background:rgba(255,255,255,.06);
+            color:white;
+        }
+
+        .sidebar a.active{
+            background:#1565FF;
+            color:white;
+            font-weight:600;
+            box-shadow:0 4px 14px rgba(21,101,255,.4);
+        }
+
+        .sidebar .logout-wrap{
+            margin-top:auto;
+            padding-top:15px;
+        }
+
+        .main{
+            margin-left:250px;
+            padding:30px;
+        }
+
+        .page-header{
+            position:relative;
+            overflow:hidden;
+            border-radius:20px;
+            padding:35px 50px;
+            background:linear-gradient(120deg, #DCE9FB 0%, #B9D8FB 50%, #5B93F0 100%);
+            margin-bottom:30px;
+        }
+
+        .page-header h1{
+            color:#1E4FD6;
+            font-weight:800;
+            font-size:1.9rem;
+            margin-bottom:6px;
+            position:relative;
+            z-index:2;
+        }
+
+        .page-header p{
+            color:#4B5563;
+            margin-bottom:0;
+            position:relative;
+            z-index:2;
+        }
+
+        .hero-dots{
+            position:absolute;
+            top:30px;
+            right:60px;
+            display:grid;
+            grid-template-columns:repeat(5, 12px);
+            gap:10px;
+            opacity:.5;
+            z-index:1;
+        }
+
+        .hero-dots span{
+            width:5px;
+            height:5px;
+            border-radius:50%;
+            background:#5B6DFF;
+            display:block;
+        }
+
+        .hero-circle-lg{
+            position:absolute;
+            right:-90px;
+            bottom:-110px;
+            width:240px;
+            height:240px;
+            border-radius:50%;
+            background:rgba(255,255,255,.25);
+            z-index:0;
+        }
+
+        .hero-circle-sm{
+            position:absolute;
+            right:110px;
+            top:50px;
+            width:45px;
+            height:45px;
+            border-radius:50%;
+            border:7px solid rgba(255,255,255,.35);
+            z-index:1;
+        }
+
+        .alert-success-custom{
+            background:#ECFDF5;
+            border:1px solid #A7F3D0;
+            color:#065F46;
+            border-radius:12px;
+            padding:14px 18px;
+            margin-bottom:24px;
+            font-size:.875rem;
+        }
+
+        .card-dashboard{
+            border:none;
+            border-radius:18px;
+            box-shadow:0 3px 15px rgba(0,0,0,.06);
+            overflow:hidden;
+            position:relative;
+        }
+
+        .card-dashboard .card-body{
+            padding:25px 25px 35px;
+        }
+
+        .icon-box{
+            width:55px;
+            height:55px;
+            border-radius:14px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-bottom:10px;
+        }
+
+        .icon-box.blue{ background:#E3ECFF; }
+        .icon-box.purple{ background:#EDE6FB; }
+
+        .icon-box i{
+            font-size:26px;
+        }
+
+        .icon-box.blue i{ color:#2F6BFF; }
+        .icon-box.purple i{ color:#7C4DFF; }
+
+        .card-dashboard h2{
+            font-weight:800;
+            margin-bottom:2px;
+        }
+
+        .card-dashboard p{
+            color:#6B7280;
+            margin-bottom:0;
+        }
+
+        .card-wave{
+            position:absolute;
+            bottom:0;
+            left:0;
+            width:100%;
+            line-height:0;
+        }
+
+        .btn-gradient{
+            background:linear-gradient(135deg,#1E40FF,#3B82F6);
+            border:none;
+            color:white;
+            border-radius:12px;
+            padding:10px 22px;
+            font-weight:600;
+        }
+
+        .btn-gradient:hover{
+            opacity:.92;
+            color:white;
+        }
+
+        .search-bar{
+            position:relative;
+            display:flex;
+            align-items:center;
+            background:white;
+            border-radius:12px;
+            box-shadow:0 3px 15px rgba(0,0,0,.06);
+            padding:0 16px;
+        }
+
+        .search-bar i.bi-search{
+            color:#9CA3AF;
+            font-size:16px;
+            margin-right:10px;
+        }
+
+        .search-bar input{
+            border:none;
+            outline:none;
+            padding:12px 0;
+            font-size:.9rem;
+            flex:1;
+            background:transparent;
+        }
+
+        .search-bar input::placeholder{
+            color:#9CA3AF;
+        }
+
+        .search-bar .clear-search{
+            color:#9CA3AF;
+            font-size:18px;
+            display:flex;
+            align-items:center;
+            text-decoration:none;
+        }
+
+        .search-bar .clear-search:hover{
+            color:#EF4444;
+        }
+
+        .table-card{
+            background:white;
+            border-radius:18px;
+            box-shadow:0 3px 15px rgba(0,0,0,.06);
+            overflow:hidden;
+            padding:10px;
+        }
+
+        .table-scroll{
+            overflow-x:auto;
+        }
+
+        .table-scroll::-webkit-scrollbar{
+            height:8px;
+        }
+
+        .table-scroll::-webkit-scrollbar-thumb{
+            background:#D1D5DB;
+            border-radius:10px;
+        }
+
+        .table-scroll::-webkit-scrollbar-track{
+            background:transparent;
+        }
+
+        .table{
+            background:white;
+            margin-bottom:0;
+            min-width:1050px;
+        }
+
+        .table thead th{
+            background:#EEF2FF;
+            color:#3730A3;
+            border:none;
+            font-weight:700;
+            padding:14px 16px;
+            white-space:nowrap;
+        }
+
+        .table tbody td{
+            vertical-align:middle;
+            padding:14px 16px;
+            border-color:#F1F3F9;
+            white-space:nowrap;
+        }
+
+        .status-badge{
+            display:inline-block;
+            padding:5px 14px;
+            border-radius:20px;
+            font-size:.78rem;
+            font-weight:700;
+        }
+
+        .status-full-time{ background:#DCFCE7; color:#15803D; }
+        .status-part-time{ background:#DBEAFE; color:#1D4ED8; }
+        .status-contract{ background:#FEF3C7; color:#B45309; }
+        .status-intern{ background:#EDE6FB; color:#6D28D9; }
+
+        .btn-action{
+            width:34px;
+            height:34px;
+            border-radius:8px;
+            border:none;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .btn-edit{
+            background:#FBBF24;
+            color:white;
+        }
+
+        .btn-delete{
+            background:#EF4444;
+            color:white;
+        }
+
+        .logout-modal .modal-dialog{
+            max-width:340px;
+        }
+
+        .logout-modal .modal-dialog{
+            max-width:340px;
+        }
+
+        .logout-modal .modal-content{
+            border:none;
+            border-radius:18px;
+            overflow:hidden;
+            background:#fff;
+            box-shadow:0 15px 40px rgba(37,99,235,.15);
+        }
+
+        .logout-modal .modal-body{
+            text-align:center;
+            padding:26px 24px 16px;
+        }
+
+        .logout-modal h4{
+            font-weight:700;
+            font-size:1.25rem;
+            color:#1D4ED8;
+            margin-top:10px;
+            margin-bottom:8px;
+        }
+
+        .logout-modal p{
+            color:#6B7280;
+            font-size:.9rem;
+            line-height:1.5;
+        }
+
+        .logout-modal .modal-footer{
+            border:none;
+            justify-content:center;
+            gap:10px;
+            padding:0 24px 22px;
+        }
+
+        .logout-modal .btn{
+            border-radius:10px;
+            padding:7px 18px;
+            font-size:.875rem;
+            font-weight:600;
+            border:none;
+        }
+        
+        .logout-icon{
+            width:58px;
+            height:58px;
+            margin:0 auto 14px;
+            border-radius:50%;
+            background:#EAF2FF;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .btn-cancel{
+            background:#F1F3F9;
+            color:#374151;
+        }
+
+        .btn-cancel:hover{
+            background:#E5E7EB;
+            color:#374151;
+        }
+
+        .btn-confirm-logout{
+            background:linear-gradient(135deg, #2563EB, #3B82F6);
+            color:white;
+        }
+
+        .btn-confirm-logout:hover{
+            opacity:.92;
+            color:white;
+        }
+
+        .edit-modal-content{
+            border:none;
+            border-radius:18px;
+            overflow:hidden;
+        }
+
+        .edit-modal-header{
+            border:none;
+            padding:22px 28px 10px;
+        }
+
+        .edit-modal-header .modal-title{
+            font-weight:800;
+            display:flex;
+            align-items:center;
+            gap:8px;
+            color:#22262B;
+        }
+
+        .edit-modal-header .modal-title i{
+            color:#7C4DFF;
+        }
+
+        #editEmployeeForm .modal-body{
+            padding:10px 28px 5px;
+        }
+
+        #editEmployeeForm .form-label{
+            font-weight:600;
+            font-size:.875rem;
+            color:#374151;
+            margin-bottom:6px;
+        }
+
+        #editEmployeeForm .form-control,
+        #editEmployeeForm .form-select{
+            border-radius:10px;
+            border:1px solid #E5E7EB;
+            padding:9px 14px;
+            font-size:.9rem;
+            background:#FAFBFF;
+        }
+
+        #editEmployeeForm .form-control:focus,
+        #editEmployeeForm .form-select:focus{
+            border-color:#7C4DFF;
+            box-shadow:0 0 0 3px rgba(124,77,255,.12);
+            background:white;
+        }
+
+        .edit-modal-footer{
+            border:none;
+            padding:10px 28px 24px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div>
+
+        <div class="sidebar-logo">
+            <img src="{{ asset('logo-ptinti-removebg-preview.png') }}" alt="PT INTI Logo">
+        </div>
+
+        <div class="profile-section" style="text-align:center; margin-bottom:20px;">
+
+            <a href="/profile" style="text-decoration:none; display:flex; flex-direction:column; align-items:center;">
+
+                <div style="width:70px; height:70px; border-radius:50%; background:rgba(255,255,255,.12); border:3px solid rgba(255,255,255,.25); display:flex; justify-content:center; align-items:center; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,.25);">
+                    @if ($loggedInUser->photo ?? false)
+                        <img src="{{ asset('storage/' . $loggedInUser->photo) }}" alt="Profile Photo" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                    @else
+                        <i class="bi bi-person-fill" style="font-size:34px; color:white;"></i>
+                    @endif
+                </div>
+
+                <h5 style="color:white; font-weight:700; margin-top:10px; margin-bottom:0; font-size:17px;">
+                    {{ session('username') }}
+                </h5>
+
+            </a>
+
+        </div>
+
+        <a href="/dashboard">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+
+        <a href="/employees" class="active">
+            <i class="bi bi-people-fill"></i>
+            Employees
+        </a>
+
+        <a href="/employees/create">
+            <i class="bi bi-person-plus-fill"></i>
+            Add Employee
+        </a>
+
+    </div>
+
+    <div class="logout-wrap">
+
+        <a href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<div class="main">
+
+    <div class="page-header">
+
+        <div class="hero-dots">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hero-circle-lg"></div>
+        <div class="hero-circle-sm"></div>
+
+        <h1>Employees</h1>
+        <p>Browse, edit, or remove employee records.</p>
+
+    </div>
+
+    @if (session('success'))
+        <div class="alert-success-custom">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+        <h4 class="mb-0">Employee List</h4>
+
+        <a href="/employees/create" class="btn btn-gradient">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Add Employee
+
+        </a>
+
+    </div>
+
+    <br>
+
+    <form action="/employees" method="GET" class="search-bar">
+
+        <i class="bi bi-search"></i>
+
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search by name, username, email, phone, department, position, or status...">
+
+        @if (request('search'))
+            <a href="/employees" class="clear-search" title="Clear search">
+                <i class="bi bi-x-circle-fill"></i>
+            </a>
+        @endif
+
+    </form>
+
+    <br>
+
+    <div class="table-card">
+
+        <div class="table-scroll">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>No</th>
+
+                    <th>Full Name</th>
+
+                    <th>Username</th>
+
+                    <th>Email</th>
+
+                    <th>Phone</th>
+
+                    <th>Department</th>
+
+                    <th>Position</th>
+
+                    <th>Join Date</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @forelse ($employees as $employee)
+
+                <tr>
+
+                    <td>{{ $loop->iteration }}</td>
+
+                    <td>{{ $employee->full_name }}</td>
+
+                    <td>{{ $employee->username }}</td>
+
+                    <td>{{ $employee->email }}</td>
+
+                    <td>{{ $employee->phone ?? '-' }}</td>
+
+                    <td>{{ $employee->department }}</td>
+
+                    <td>{{ $employee->position }}</td>
+
+                    <td>{{ $employee->join_date->format('d M Y') }}</td>
+
+                    <td>
+
+                        <span class="status-badge status-{{ \Illuminate\Support\Str::slug($employee->status) }}">
+                            {{ $employee->status }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <button type="button"
+                            class="btn-action btn-edit"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editEmployeeModal"
+                            data-id="{{ $employee->id }}"
+                            data-full_name="{{ $employee->full_name }}"
+                            data-username="{{ $employee->username }}"
+                            data-email="{{ $employee->email }}"
+                            data-phone="{{ $employee->phone }}"
+                            data-department="{{ $employee->department }}"
+                            data-position="{{ $employee->position }}"
+                            data-join_date="{{ $employee->join_date->format('Y-m-d') }}"
+                            data-status="{{ $employee->status }}">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                        </button>
+
+                        <button type="button"
+                            class="btn-action btn-delete"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteEmployeeModal"
+                            data-id="{{ $employee->id }}"
+                            data-name="{{ $employee->full_name }}">
+
+                            <i class="bi bi-trash"></i>
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                @empty
+
+                <tr>
+
+                    <td colspan="10" class="text-center text-muted py-4">
+                        @if (request('search'))
+                            No employees match "<strong>{{ request('search') }}</strong>".
+                        @else
+                            No employees yet. Click "Add Employee" to add one.
+                        @endif
+                    </td>
+
+                </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal fade" id="editEmployeeModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content edit-modal-content">
+
+            <div class="modal-header edit-modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-pencil-square"></i>
+                    Edit Employee
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form id="editEmployeeForm" method="POST" action="/employees">
+                @csrf
+                @method('PUT')
+
+                <div class="modal-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" name="full_name" id="edit_full_name" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Username *</label>
+                            <input type="text" name="username" id="edit_username" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" name="email" id="edit_email" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" name="phone" id="edit_phone" class="form-control">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Department *</label>
+                            <select name="department" id="edit_department" class="form-select" required>
+                                <option value="" disabled>Select department</option>
+                                <option>IT</option>
+                                <option>Human Resources</option>
+                                <option>Finance</option>
+                                <option>Marketing</option>
+                                <option>Operations</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Position *</label>
+                            <input type="text" name="position" id="edit_position" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Join Date *</label>
+                            <input type="date" name="join_date" id="edit_join_date" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Employment Status *</label>
+                            <select name="status" id="edit_status" class="form-select" required>
+                                <option value="" disabled>Select status</option>
+                                <option>Full-time</option>
+                                <option>Part-time</option>
+                                <option>Contract</option>
+                                <option>Intern</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer edit-modal-footer">
+                    <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="bi bi-check-circle"></i>
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade logout-modal" id="deleteEmployeeModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-body">
+
+                <div class="logout-icon">
+                    <i class="bi bi-trash"></i>
+                </div>
+
+                <h4>Delete Employee?</h4>
+
+                <p>Are you sure you want to delete <strong id="delete_employee_name"></strong>? This action cannot be undone.</p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">
+                    No, Keep
+                </button>
+
+                <form id="deleteEmployeeForm" method="POST" action="/employees">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-confirm-logout">
+                        Yes, Delete
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade logout-modal" id="logoutModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-body">
+
+                <div class="logout-icon">
+                    <i class="bi bi-box-arrow-right"></i>
+                </div>
+
+                <h4>Log Out?</h4>
+
+                <p>Are you sure you want to log out of your account?</p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">
+                    No, Stay
+                </button>
+
+                <a href="/logout" class="btn btn-confirm-logout">
+                    Yes, Logout
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById('editEmployeeModal').addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+
+        const id = button.getAttribute('data-id');
+
+        document.getElementById('editEmployeeForm').action = '/employees/' + id;
+
+        document.getElementById('edit_full_name').value = button.getAttribute('data-full_name');
+        document.getElementById('edit_username').value = button.getAttribute('data-username');
+        document.getElementById('edit_email').value = button.getAttribute('data-email');
+        document.getElementById('edit_phone').value = button.getAttribute('data-phone');
+        document.getElementById('edit_department').value = button.getAttribute('data-department');
+        document.getElementById('edit_position').value = button.getAttribute('data-position');
+        document.getElementById('edit_join_date').value = button.getAttribute('data-join_date');
+        document.getElementById('edit_status').value = button.getAttribute('data-status');
+    });
+
+    document.getElementById('deleteEmployeeModal').addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+
+        const id = button.getAttribute('data-id');
+        const name = button.getAttribute('data-name');
+
+        document.getElementById('deleteEmployeeForm').action = '/employees/' + id;
+        document.getElementById('delete_employee_name').textContent = name;
+    });
+</script>
+
+</body>
+</html>
