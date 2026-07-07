@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Hash;
 
 class EmployeeController extends Controller
 {
+    /**
+     * Show the Employees list page.
+     */
     public function index(Request $request)
     {
         $search = $request->input('search');
@@ -22,16 +25,23 @@ class EmployeeController extends Controller
                     ->orWhere('status', 'like', "%{$search}%");
             })
             ->latest()
-            ->get();
+            ->paginate(6)
+            ->withQueryString();
 
         return view('employees', compact('employees'));
     }
 
+    /**
+     * Show the Add Employee form.
+     */
     public function create()
     {
         return view('add-employee');
     }
 
+    /**
+     * Handle the form submission and save to the employees table.
+     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -61,6 +71,9 @@ class EmployeeController extends Controller
         return redirect('/dashboard')->with('success', 'Employee added successfully.');
     }
 
+    /**
+     * Update an existing employee (called from the Edit modal on the dashboard or Employees page).
+     */
     public function update(Request $request, Employee $employee)
     {
         $validated = $request->validate([
@@ -79,6 +92,9 @@ class EmployeeController extends Controller
         return redirect()->back()->with('success', 'Employee updated successfully.');
     }
 
+    /**
+     * Delete an employee (called from the delete confirmation modal on the dashboard or Employees page).
+     */
     public function destroy(Employee $employee)
     {
         $employee->delete();

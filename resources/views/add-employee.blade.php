@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Employee | PT INTI</title>
 
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
@@ -15,6 +17,8 @@
             background:#F4F8FC;
             font-family: Arial, Helvetica, sans-serif;
         }
+
+        /* ===================== Sidebar ===================== */
 
         .sidebar{
             width:250px;
@@ -45,12 +49,14 @@
             margin-top:8px;
             margin-bottom:20px;
             font-weight:bold;
-            letter-spacing:1px;
+            letter-spacing:0px;
         }
+
+        /* Profile block */
 
         .profile-section{
             text-align:center;
-            margin-bottom:20px;
+            margin-bottom:0px;
         }
 
         .profile-link{
@@ -84,7 +90,7 @@
         }
 
         .profile-img i{
-            font-size:50px;
+            font-size:34px;
             color:white;
         }
 
@@ -93,17 +99,20 @@
             font-weight:700;
             margin-top:12px;
             margin-bottom:0;
+            letter-spacing:0;
         }
 
         .profile-section::after{
             content:none;
+            display:block;
+            width:60px;
+            height:4px;
+            border-radius:20px;
+            margin:15px auto 15px;
+            background:rgba(255,255,255,.55);
         }
 
-        .sidebar-divider{
-            border:none;
-            border-top:1px solid rgba(255,255,255,.25);
-            margin:0 0 15px;
-        }
+        /* Nav links */
 
         .sidebar a{
             display:flex;
@@ -139,17 +148,21 @@
             padding-top:15px;
         }
 
+        /* ===================== Main ===================== */
+
         .main{
             margin-left:250px;
             padding:30px;
         }
+
+        /* Page header banner */
 
         .page-header{
             position:relative;
             overflow:hidden;
             border-radius:20px;
             padding:35px 50px;
-            background:linear-gradient(120deg, #DCE9FB 0%, #B9D8FB 50%, #5B93F0 100%);
+            background: linear-gradient(180deg, #6D9EF8 0%, #5B93F0 22%, #4676D8 48%, #355DAF 72%, #2E4F94 100%);
             margin-bottom:30px;
         }
 
@@ -171,7 +184,7 @@
         }
 
         .page-header h1{
-            color:#1E4FD6;
+            color:#fff;
             font-weight:800;
             font-size:1.9rem;
             margin-bottom:6px;
@@ -180,7 +193,7 @@
         }
 
         .page-header p{
-            color:#4B5563;
+            color:#fff;
             margin-bottom:0;
             position:relative;
             z-index:2;
@@ -226,6 +239,8 @@
             border:7px solid rgba(255,255,255,.35);
             z-index:1;
         }
+
+        /* Form card */
 
         .form-card{
             background:white;
@@ -275,6 +290,28 @@
         .form-control.is-invalid,
         .form-select.is-invalid{
             border-color:#EF4444;
+        }
+
+        .password-field{
+            position:relative;
+        }
+
+        .password-field .form-control{
+            padding-right:42px;
+        }
+
+        .password-field .toggle-password{
+            position:absolute;
+            right:14px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#9CA3AF;
+            cursor:pointer;
+            font-size:1rem;
+        }
+
+        .password-field .toggle-password:hover{
+            color:#374151;
         }
 
         .form-section-title{
@@ -363,6 +400,8 @@
 
 <body>
 
+<!-- SIDEBAR -->
+
 <div class="sidebar">
 
     <div>
@@ -371,7 +410,7 @@
             <img src="{{ asset('logo-ptinti-removebg-preview.png') }}" alt="PT INTI Logo">
         </div>
 
-        <div class="profile-section" style="text-align:center; margin-bottom:20px;">
+        <div class="profile-section" style="text-align:center; margin-bottom:0px;">
 
             <a href="/profile" style="text-decoration:none; display:flex; flex-direction:column; align-items:center;">
 
@@ -383,7 +422,7 @@
                     @endif
                 </div>
 
-                <h5 style="color:white; font-weight:700; margin-top:10px; margin-bottom:0; font-size:17px;">
+                <h5 class="profile-name">
                     {{ session('username') }}
                 </h5>
 
@@ -402,12 +441,13 @@
         </a>
 
         <a href="/employees/create" class="active">
-            <i class="bi bi-person-plus-fill"></i>
+            <i class="bi bi-person-plus-fill"> </i>
             Add Employee
         </a>
 
     </div>
 
+    <!-- Logout di bawah -->
     <div class="logout-wrap">
 
         <a href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
@@ -418,6 +458,8 @@
     </div>
 
 </div>
+
+<!-- MAIN -->
 
 <div class="main">
 
@@ -496,8 +538,6 @@
 
             </div>
 
-            <hr class="section-divider">
-
             <div class="form-section-title">
                 <i class="bi bi-briefcase"></i>
                 Employment Details
@@ -551,12 +591,18 @@
 
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Password *</label>
-                    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                    <div class="password-field">
+                        <input type="password" id="new_emp_password" name="password" class="form-control" placeholder="Enter password" required>
+                        <i class="bi bi-eye toggle-password" onclick="togglePassword('new_emp_password', this)"></i>
+                    </div>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Confirm Password *</label>
-                    <input type="password" name="password_confirmation" class="form-control" placeholder="Re-enter password" required>
+                    <div class="password-field">
+                        <input type="password" id="new_emp_password_confirmation" name="password_confirmation" class="form-control" placeholder="Re-enter password" required>
+                        <i class="bi bi-eye toggle-password" onclick="togglePassword('new_emp_password_confirmation', this)"></i>
+                    </div>
                 </div>
 
             </div>
@@ -578,9 +624,19 @@
 
     </div>
 
+    <div class="footer-credit">
+        <i class="bi bi-github"></i>
+        Designed & Developed by
+        <a href="https://github.com/diandrra" target="_blank">
+            @diandrra
+        </a>
+    </div>
+
 </div>
 
-<div class="modal fade logout-modal" id="logoutModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">>
+<!-- LOGOUT CONFIRMATION MODAL -->
+
+<div class="modal fade logout-modal" id="logoutModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
@@ -614,45 +670,54 @@
 
 <style>
     .logout-modal .modal-dialog{
-        max-width:340px;
-    }
-
-    .logout-modal .modal-dialog{
-        max-width:340px;
+        max-width:320px;
     }
 
     .logout-modal .modal-content{
         border:none;
-        border-radius:18px;
+        border-radius:16px;
         overflow:hidden;
-        background:#fff;
-        box-shadow:0 15px 40px rgba(37,99,235,.15);
+        box-shadow:0 15px 40px rgba(0,0,0,.2);
     }
 
     .logout-modal .modal-body{
         text-align:center;
-        padding:26px 24px 16px;
+        padding:26px 22px 16px;
+    }
+
+    .logout-icon{
+        width:52px;
+        height:52px;
+        margin:0 auto 14px;
+        border-radius:50%;
+        background:#FEE2E2;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    .logout-icon i{
+        font-size:24px;
+        color:#EF4444;
     }
 
     .logout-modal h4{
-        font-weight:700;
-        font-size:1.25rem;
-        color:#1D4ED8;
-        margin-top:10px;
-        margin-bottom:8px;
+        font-weight:800;
+        font-size:1.05rem;
+        margin-bottom:6px;
     }
 
     .logout-modal p{
         color:#6B7280;
-        font-size:.9rem;
-        line-height:1.5;
+        font-size:.875rem;
+        margin-bottom:0;
     }
 
     .logout-modal .modal-footer{
         border:none;
+        padding:0 22px 22px;
         justify-content:center;
         gap:10px;
-        padding:0 24px 22px;
     }
 
     .logout-modal .btn{
@@ -662,17 +727,6 @@
         font-weight:600;
         border:none;
     }
-        
-    .logout-icon{
-        width:58px;
-        height:58px;
-        margin:0 auto 14px;
-        border-radius:50%;
-        background:#EAF2FF;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        }
 
     .btn-cancel{
         background:#F1F3F9;
@@ -685,7 +739,7 @@
     }
 
     .btn-confirm-logout{
-         background:linear-gradient(135deg, #2563EB, #3B82F6);
+        background:linear-gradient(90deg,#EF4444,#DC2626);
         color:white;
     }
 
@@ -693,9 +747,47 @@
         opacity:.92;
         color:white;
     }
+
+    .footer-credit{
+        text-align: center;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: #6B7280;
+        }
+
+        .footer-credit a{
+        color: #2E4F94;
+        font-weight: 600;
+        text-decoration: none;
+        }
+
+        .footer-credit a:hover{
+        color: #5B93F0;
+        text-decoration: underline;
+        }
+    
 </style>
 
+<!-- Bootstrap JS (required for modal) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Toggle a password field between hidden (dots) and visible (plain text)
+    function togglePassword(inputId, iconEl) {
+        const input = document.getElementById(inputId);
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            iconEl.classList.remove('bi-eye');
+            iconEl.classList.add('bi-eye-slash');
+        } else {
+            input.type = 'password';
+            iconEl.classList.remove('bi-eye-slash');
+            iconEl.classList.add('bi-eye');
+        }
+    }
+</script>
 
 </body>
 </html>

@@ -31,6 +31,7 @@
 
         .sidebar-logo{
             text-align:center;
+            margin-bottom: 20px
         }
 
         .sidebar-logo img{
@@ -83,9 +84,9 @@
         .profile-name{
             color:white;
             font-weight:700;
-            margin-top:10px;
+            margin-top:22px;
             margin-bottom:0;
-            font-size:17px;
+            font-size:20px;
         }
 
         .profile-section::after{
@@ -142,12 +143,12 @@
             overflow:hidden;
             border-radius:20px;
             padding:35px 50px;
-            background:linear-gradient(120deg, #DCE9FB 0%, #B9D8FB 50%, #5B93F0 100%);
+            background: linear-gradient(180deg, #6D9EF8 0%, #5B93F0 22%, #4676D8 48%, #355DAF 72%, #2E4F94 100%);
             margin-bottom:30px;
         }
 
         .page-header h1{
-            color:#1E4FD6;
+            color:#fff;
             font-weight:800;
             font-size:1.9rem;
             margin-bottom:6px;
@@ -156,7 +157,7 @@
         }
 
         .page-header p{
-            color:#4B5563;
+            color:#fff;
             margin-bottom:0;
             position:relative;
             z-index:2;
@@ -255,6 +256,7 @@
             box-shadow:0 8px 25px rgba(0,0,0,.08);
             margin-bottom:16px;
             position:relative;
+            transition:box-shadow .2s, transform .2s;
         }
 
         .profile-photo-big img{
@@ -266,6 +268,42 @@
         .profile-photo-big i{
             font-size:60px;
             color:#7C4DFF;
+        }
+
+        .photo-drop-overlay{
+            position:absolute;
+            inset:0;
+            border-radius:50%;
+            background:rgba(17,24,39,.55);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            opacity:0;
+            transition:opacity .2s;
+        }
+
+        .photo-drop-overlay i{
+            color:white;
+            font-size:26px;
+        }
+
+        .profile-photo-big:hover .photo-drop-overlay{
+            opacity:1;
+        }
+
+        .profile-photo-big.drag-active{
+            box-shadow:0 0 0 4px rgba(124,77,255,.35), 0 8px 25px rgba(0,0,0,.08);
+            transform:scale(1.04);
+        }
+
+        .profile-photo-big.drag-active .photo-drop-overlay{
+            opacity:1;
+        }
+
+        .drop-hint{
+            color:#9CA3AF;
+            font-size:.78rem;
+            margin-bottom:14px;
         }
 
         .profile-photo-wrap h4{
@@ -364,6 +402,94 @@
             color:#22262B;
         }
 
+        .form-label{
+            font-weight:600;
+            font-size:.875rem;
+            color:#374151;
+            margin-bottom:6px;
+        }
+
+        .form-control{
+            border-radius:10px;
+            border:1px solid #E5E7EB;
+            padding:10px 14px;
+            font-size:.9rem;
+            background:#FAFBFF;
+        }
+
+        .form-control:focus{
+            border-color:#7C4DFF;
+            box-shadow:0 0 0 3px rgba(124,77,255,.12);
+            background:white;
+            outline:none;
+        }
+
+        .form-control.is-invalid{
+            border-color:#EF4444;
+        }
+
+        .invalid-feedback{
+            display:block;
+            color:#EF4444;
+            font-size:.8rem;
+            margin-top:4px;
+        }
+
+        .password-field{
+            position:relative;
+        }
+
+        .password-field .form-control{
+            padding-right:42px;
+        }
+
+        .password-field .toggle-password{
+            position:absolute;
+            right:14px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#9CA3AF;
+            cursor:pointer;
+            font-size:1rem;
+        }
+
+        .password-field .toggle-password:hover{
+            color:#374151;
+        }
+
+        .btn-gradient{
+            background:linear-gradient(135deg,#1E40FF,#3B82F6);
+            border:none;
+            color:white;
+            border-radius:10px;
+            padding:10px 24px;
+            font-weight:600;
+        }
+
+        .btn-gradient:hover{
+            opacity:.92;
+            color:white;
+        }
+
+        .footer-credit{
+        text-align: center;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: #6B7280;
+        }
+
+        .footer-credit a{
+        color: #2E4F94;
+        font-weight: 600;
+        text-decoration: none;
+        }
+
+        .footer-credit a:hover{
+        color: #5B93F0;
+        text-decoration: underline;
+        }
+
     </style>
 
 </head>
@@ -380,7 +506,7 @@
 
        <div class="profile-section">
 
-            <a href="/profile" class="profile-link">
+            <a href="/profile" style="text-decoration:none; display:flex; flex-direction:column; align-items:center;">
 
                 <div class="profile-img">
                     @if ($loggedInUser->photo ?? false)
@@ -461,13 +587,19 @@
 
         <div class="profile-photo-wrap">
 
-            <div class="profile-photo-big">
+            <div class="profile-photo-big" id="photoDropzone" style="cursor:pointer;">
                 @if ($user->photo ?? false)
                     <img src="{{ asset('storage/' . $user->photo) }}" alt="Profile Photo">
                 @else
                     <i class="bi bi-person-fill"></i>
                 @endif
+
+                <div class="photo-drop-overlay">
+                    <i class="bi bi-camera-fill"></i>
+                </div>
             </div>
+
+            <p class="drop-hint">Click, or drag &amp; drop an image here</p>
 
             <h4>{{ $user->username }}</h4>
             <p>{{ $user->email }}</p>
@@ -537,6 +669,68 @@
             <div class="info-value">{{ $user->created_at->format('d M Y') }}</div>
         </div>
 
+        <hr class="section-divider">
+
+        <div class="info-section-title">
+            <i class="bi bi-shield-lock"></i>
+            Change Password
+        </div>
+
+        @if ($errors->has('current_password'))
+            <div class="alert-errors" style="margin-bottom:20px;">
+                {{ $errors->first('current_password') }}
+            </div>
+        @endif
+
+        <form action="/profile/password" method="POST">
+            @csrf
+
+            <div class="row">
+
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Current Password</label>
+                    <div class="password-field">
+                        <input type="password" id="current_password" name="current_password" class="form-control @error('current_password') is-invalid @enderror" placeholder="Enter your current password" required>
+                        <i class="bi bi-eye toggle-password" onclick="togglePassword('current_password', this)"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">New Password</label>
+                    <div class="password-field">
+                        <input type="password" id="new_password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Enter new password" required>
+                        <i class="bi bi-eye toggle-password" onclick="togglePassword('new_password', this)"></i>
+                    </div>
+                    @error('password')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Confirm New Password</label>
+                    <div class="password-field">
+                        <input type="password" id="new_password_confirmation" name="password_confirmation" class="form-control" placeholder="Re-enter new password" required>
+                        <i class="bi bi-eye toggle-password" onclick="togglePassword('new_password_confirmation', this)"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-gradient">
+                <i class="bi bi-check-circle"></i>
+                Update Password
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="footer-credit">
+        <i class="bi bi-github"></i>
+        Designed & Developed by
+        <a href="https://github.com/diandrra" target="_blank">
+            @diandrra
+        </a>
     </div>
 
 </div>
@@ -659,6 +853,58 @@
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const photoDropzone = document.getElementById('photoDropzone');
+    const photoInput = document.getElementById('photo');
+    const photoForm = document.getElementById('photoForm');
+
+    // Clicking the big avatar opens the file picker, same as the "Change Photo" button
+    photoDropzone.addEventListener('click', function () {
+        photoInput.click();
+    });
+
+    // Drag & drop support
+    ['dragenter', 'dragover'].forEach(function (eventName) {
+        photoDropzone.addEventListener(eventName, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            photoDropzone.classList.add('drag-active');
+        });
+    });
+
+    ['dragleave', 'drop'].forEach(function (eventName) {
+        photoDropzone.addEventListener(eventName, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            photoDropzone.classList.remove('drag-active');
+        });
+    });
+
+    photoDropzone.addEventListener('drop', function (e) {
+        const files = e.dataTransfer.files;
+
+        if (files.length > 0 && files[0].type.startsWith('image/')) {
+            photoInput.files = files;
+            photoForm.submit();
+        }
+    });
+
+    // Toggle a password field between hidden (dots) and visible (plain text)
+    function togglePassword(inputId, iconEl) {
+        const input = document.getElementById(inputId);
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            iconEl.classList.remove('bi-eye');
+            iconEl.classList.add('bi-eye-slash');
+        } else {
+            input.type = 'password';
+            iconEl.classList.remove('bi-eye-slash');
+            iconEl.classList.add('bi-eye');
+        }
+    }
+</script>
 
 </body>
 </html>

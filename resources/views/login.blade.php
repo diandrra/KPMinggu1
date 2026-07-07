@@ -14,7 +14,7 @@
             position:relative;
 
             background:
-                linear-gradient(135deg, rgba(8,47,117,.82), rgba(37,99,235,.62), rgba(96,165,250,.35)),
+                linear-gradient(135deg, rgba(91,147,240,.70), rgba(46,79,148,.65), rgba(24,47,94,.70)),
                 url('{{ asset('bg-inti.png') }}');
 
             background-size:cover;
@@ -148,6 +148,27 @@
             text-align:center;
             margin-top:20px;
         }
+
+        .toggle-password{
+            background:white;
+            border-left:none;
+            border-radius:0 12px 12px 0;
+            color:#9CA3AF;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            padding:0 14px;
+            border:2px solid #E7EDFF;
+            border-left:none;
+        }
+
+        .toggle-password:hover{
+            color:#374151;
+        }
+
+        .input-group:focus-within .toggle-password{
+            border-color:#31C8FF;
+        }
     </style>
 </head>
 
@@ -198,7 +219,10 @@
                         <span class="input-group-text">
                             <i class="bi bi-lock"></i>
                         </span>
-                        <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                        <input type="password" id="login_password" name="password" class="form-control" placeholder="Enter your password" required>
+                        <span class="toggle-password" onclick="togglePassword('login_password', this)">
+                            <i class="bi bi-eye"></i>
+                        </span>
                     </div>
 
                     <button type="submit" class="btn btn-gradient w-100">Login</button>
@@ -218,6 +242,23 @@
 
     </div>
 </div>
+
+<script>
+    function togglePassword(inputId, wrapperEl) {
+        const input = document.getElementById(inputId);
+        const icon = wrapperEl.querySelector('i');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    }
+</script>
 
 </body>
 </html>

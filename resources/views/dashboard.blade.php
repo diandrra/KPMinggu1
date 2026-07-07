@@ -12,7 +12,7 @@
     <style>
         body{
             margin:0;
-            background:#F4F6FB;
+            background:#F4F8FC;
             font-family: Arial, Helvetica, sans-serif;
         }
 
@@ -38,15 +38,6 @@
             display:block;
             margin:auto;
             filter:drop-shadow(0 3px 8px rgba(0,0,0,.35));
-        }
-
-        .sidebar h5{
-            text-align:center;
-            margin-top:6px;
-            margin-bottom:22px;
-            font-weight:bold;
-            letter-spacing:1px;
-            font-size:15px;
         }
 
         .profile-section{
@@ -92,9 +83,8 @@
         .profile-name{
             color:white;
             font-weight:700;
-            margin-top:10px;
+            margin-top:12px;
             margin-bottom:0;
-            font-size:14px;
         }
 
         .profile-section::after{
@@ -103,7 +93,7 @@
 
         .sidebar-divider{
             border:none;
-            border-top:1px solid rgba(255,255,255,.12);
+            border-top:1px solid rgba(255,255,255,.25);
             margin:0 0 15px;
         }
 
@@ -120,7 +110,7 @@
             transition:0.2s;
         }
 
-        .sidebar a i{
+        .sidebar > div > a > i {
             font-size:17px;
         }
 
@@ -139,7 +129,6 @@
         .sidebar .logout-wrap{
             margin-top:auto;
             padding-top:15px;
-
         }
 
         .main{
@@ -152,18 +141,18 @@
             overflow:hidden;
             border-radius:20px;
             padding:45px 50px;
-            background:linear-gradient(120deg, #DCE9FB 0%, #B9D8FB 50%, #5B93F0 100%);
+            background: linear-gradient(180deg, #6D9EF8 0%, #5B93F0 22%, #4676D8 48%, #355DAF 72%, #2E4F94 100%);
         }
 
         .hero-banner h1{
-            color:#1E4FD6;
+            color:#fff;
             font-weight:800;
             font-size:2.2rem;
             margin-bottom:6px;
         }
 
         .hero-banner h3{
-            color:#22262B;
+            color:#fff;
             font-weight:700;
             margin-bottom:18px;
         }
@@ -241,21 +230,9 @@
             position:relative;
         }
 
-        .card-dashboard.accent-blue{
-            border-left-color:#2F6BFF;
-        }
-
-        .card-dashboard.accent-purple{
-            border-left-color:#7C4DFF;
-        }
-
-        .card-dashboard.accent-green{
-            border-left-color:#0D9F6E;
-        }
-
-        .card-dashboard.accent-orange{
-            border-left-color:#F59E0B;
-        }
+        .card-dashboard.accent-blue{ border-left-color:#2F6BFF; }
+        .card-dashboard.accent-purple{ border-left-color:#2F6BFF; }
+        .card-dashboard.accent-green{ border-left-color:#2F6BFF; }
 
         .card-dashboard .card-body{
             padding:20px;
@@ -274,19 +251,19 @@
             flex-shrink:0;
         }
 
-        .icon-box.blue{ background:#E3ECFF; }
-        .icon-box.purple{ background:#EDE6FB; }
-        .icon-box.green{ background:#D8F5E9; }
-        .icon-box.orange{ background:#FEF0D5; }
+        .icon-box.blue,
+        .icon-box.purple,
+        .icon-box.green{  background:#DCE8FF;
+        }
 
         .icon-box i{
             font-size:22px;
         }
 
-        .icon-box.blue i{ color:#2F6BFF; }
-        .icon-box.purple i{ color:#7C4DFF; }
-        .icon-box.green i{ color:#0D9F6E; }
-        .icon-box.orange i{ color:#F59E0B; }
+        .icon-box.blue i,
+        .icon-box.purple i,
+        .icon-box.green i{ color:#355DAF;
+        }
 
         .card-dashboard h2{
             font-weight:800;
@@ -363,6 +340,23 @@
             padding:10px;
         }
 
+        .table-scroll{
+            overflow-x:auto;
+        }
+
+        .table-scroll::-webkit-scrollbar{
+            height:8px;
+        }
+
+        .table-scroll::-webkit-scrollbar-thumb{
+            background:#D1D5DB;
+            border-radius:10px;
+        }
+
+        .table-scroll::-webkit-scrollbar-track{
+            background:transparent;
+        }
+
         .table{
             background:white;
             margin-bottom:0;
@@ -402,8 +396,41 @@
             color:white;
         }
 
-        .logout-modal .modal-dialog{
-            max-width:340px;
+        /* Pagination */
+
+        .pagination-wrap{
+            margin-top:20px;
+        }
+
+        .pagination-wrap .pagination{
+            gap:6px;
+            margin-bottom:0;
+        }
+
+        .pagination-wrap .page-link{
+            border:none;
+            border-radius:10px !important;
+            color:#4B5563;
+            font-weight:600;
+            padding:8px 14px;
+            box-shadow:0 2px 8px rgba(0,0,0,.05);
+        }
+
+        .pagination-wrap .page-link:hover{
+            background:#EEF2FF;
+            color:#1565FF;
+        }
+
+        .pagination-wrap .page-item.active .page-link{
+            background:linear-gradient(135deg,#1E40FF,#3B82F6);
+            color:white;
+            box-shadow:0 4px 12px rgba(30,64,255,.3);
+        }
+
+        .pagination-wrap .page-item.disabled .page-link{
+            color:#D1D5DB;
+            background:#F9FAFB;
+            box-shadow:none;
         }
 
         .logout-modal .modal-dialog{
@@ -451,7 +478,7 @@
             font-weight:600;
             border:none;
         }
-        
+
         .logout-icon{
             width:58px;
             height:58px;
@@ -543,6 +570,25 @@
             padding:10px 28px 24px;
         }
 
+        .footer-credit{
+        text-align: center;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: #6B7280;
+        }
+
+        .footer-credit a{
+        color: #2E4F94;
+        font-weight: 600;
+        text-decoration: none;
+        }
+
+        .footer-credit a:hover{
+        color: #5B93F0;
+        text-decoration: underline;
+        }
+
     </style>
 
 </head>
@@ -557,19 +603,19 @@
             <img src="{{ asset('logo-ptinti-removebg-preview.png') }}" alt="PT INTI Logo">
         </div>
 
-        <div class="profile-section" style="text-align:center; margin-bottom:20px;">
+        <div class="profile-section">
 
             <a href="/profile" style="text-decoration:none; display:flex; flex-direction:column; align-items:center;">
 
-                <div style="width:70px; height:70px; border-radius:50%; background:rgba(255,255,255,.12); border:3px solid rgba(255,255,255,.25); display:flex; justify-content:center; align-items:center; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,.25);">
+                <div class="profile-img">
                     @if ($loggedInUser->photo ?? false)
-                        <img src="{{ asset('storage/' . $loggedInUser->photo) }}" alt="Profile Photo" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                        <img src="{{ asset('storage/' . $loggedInUser->photo) }}" alt="Profile Photo">
                     @else
-                        <i class="bi bi-person-fill" style="font-size:34px; color:white;"></i>
+                        <i class="bi bi-person-fill"></i>
                     @endif
                 </div>
 
-                <h5 style="color:white; font-weight:700; margin-top:10px; margin-bottom:0; font-size:17px;">
+                <h5 class="profile-name">
                     {{ session('username') }}
                 </h5>
 
@@ -737,6 +783,8 @@
     <br>
 
     <div class="table-card">
+        
+        <div class="table-scroll">
 
         <table class="table table-hover mb-0">
 
@@ -828,9 +876,23 @@
                 @endforelse
 
             </tbody>
+        
+        </div>
 
         </table>
 
+    </div>
+
+    <div class="pagination-wrap">
+        {{ $employees->links() }}
+    </div>
+
+    <div class="footer-credit">
+        <i class="bi bi-github"></i>
+        Designed & Developed by
+        <a href="https://github.com/diandrra" target="_blank">
+            @diandrra
+        </a>
     </div>
 
 </div>
@@ -926,7 +988,8 @@
     </div>
 </div>
 
-<div class="modal fade logout-modal" id="deleteEmployeeModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">>
+<div class="modal fade logout-modal" id="deleteEmployeeModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
@@ -962,7 +1025,7 @@
     </div>
 </div>
 
-<div class="modal fade logout-modal" id="logoutModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">>
+<div class="modal fade logout-modal" id="logoutModal" tabindex="-1" data-bs-backdrop="static" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 

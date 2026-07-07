@@ -19,7 +19,6 @@ Route::get('/register',[AuthController::class,'register']);
 Route::post('/register',[AuthController::class,'prosesRegister']);
 
 // Dashboard
-// Dashboard
 Route::get('/dashboard', function () {
 
     if (!session()->has('logged_in')) {
@@ -45,7 +44,8 @@ Route::get('/dashboard', function () {
                 ->orWhere('status', 'like', "%{$search}%");
         })
         ->latest()
-        ->get();
+        ->paginate(6)
+        ->withQueryString();
 
     return view('dashboard', compact('employees', 'totalEmployees', 'totalDepartments', 'totalPositions', 'newThisMonth'));
 
@@ -61,6 +61,7 @@ Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy']);
 Route::get('/profile', [ProfileController::class, 'show']);
 Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
 Route::delete('/profile/photo', [ProfileController::class, 'deletePhoto']);
+Route::post('/profile/password', [ProfileController::class, 'updatePassword']);
 
 // Logout
 Route::get('/logout',[AuthController::class,'logout']);
